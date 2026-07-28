@@ -1,16 +1,14 @@
-# AGENT.md
+# AGENTS.md
 
 ## Project scope
 
-This is a **planned** Django web application for a shared blogging platform.
+This is a Django web application for creating and reading blog posts.
 
-The project is currently in the early setup phase. The intended architecture includes:
+Main apps:
 
-- `apps/blog` — blog posts (models, views, services, selectors)
-- `apps/accounts` — user authentication
-- `apps/web` — web interface (templates, URLs)
-
-These apps have NOT been created yet. The initial task is to bootstrap the Django project.
+- `apps/blog` ? blog posts
+- `apps/accounts` ? user authentication
+- `apps/web` ? web interface
 
 ---
 
@@ -19,16 +17,10 @@ These apps have NOT been created yet. The initial task is to bootstrap the Djang
 - Put business logic in `services.py`.
 - Put reusable database queries in `selectors.py`.
 - Keep views simple.
-- Use class-based views where appropriate.
-- Use Django's built-in auth for user management.
-- Name templates as `{app_name}/{model_name}_{action}.html`.
 
 ---
 
 ## Commands
-
-- Initialize the project:
-  `django-admin startproject config .`
 
 - Run server:
   `python manage.py runserver`
@@ -41,12 +33,6 @@ These apps have NOT been created yet. The initial task is to bootstrap the Djang
 
 - Apply migrations:
   `python manage.py migrate`
-
-- Create a new app:
-  `python manage.py startapp <name> apps/<name>`
-
-- Lint:
-  `ruff check .`
 
 ---
 
@@ -62,9 +48,9 @@ These apps have NOT been created yet. The initial task is to bootstrap the Djang
 
 If you change:
 
-- a model → also check forms, views, and admin
-- blog post model → also check templates
-- user authentication → also check permissions
+- a model ¨ also check forms, views, and admin
+- blog post model ¨ also check templates
+- user authentication ¨ also check permissions
 
 ---
 
@@ -74,7 +60,6 @@ If you change:
 - Create new migrations when models change.
 - Keep the project simple and easy to understand.
 - Follow Django best practices.
-- All new features must have tests.
 
 ---
 

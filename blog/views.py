@@ -3,7 +3,16 @@ from .models import BlogPost
 from .forms import BlogPostForm
 
 def post_list(request):
-    posts = BlogPost.objects.all().order_by('-creation_date')
+    query = request.GET.get('q', '')
+    
+    if query:
+        posts = BlogPost.objects.filter(title__icontains=query).order_by('-creation_date')
+    else:
+        posts = BlogPost.objects.all().order_by('-creation_date')
+
+    if request.headers.get('HX-Request'):
+        return render(request, 'blog/_post_list.html', {'posts': posts})
+
     return render(request, 'blog/post_list.html', {'posts': posts})
 
 def post_detail(request, post_id):

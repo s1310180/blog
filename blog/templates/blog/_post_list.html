@@ -1,0 +1,10 @@
+<div id="post-list">
+    {% for post in posts %}
+        <article class="post-card">
+            <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
+            <p class="post-date">Published on: {{ post.creation_date|date:"Y-m-d H:i" }}</p>
+        </article>
+    {% empty %}
+        <p>No posts found.</p>
+    {% endfor %}
+</div>

@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Python 3.12, Django 5.2, pytest, ruff
+  Project: A shared blogging platform ("The Blogs")
+  Architecture:
+    - apps/blog — blog post models, services, selectors
+    - apps/accounts — user authentication (Django built-in auth)
+    - apps/web — web interface (class-based views, templates)
+  Conventions:
+    - Business logic in services.py
+    - DB queries in selectors.py
+    - Simple views (CBVs preferred)
+    - Keep the project simple and easy to understand
+  Testing: pytest with pytest-django, coverage optional
+  Package manager: uv

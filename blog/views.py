@@ -1,16 +1,22 @@
-from django.http import HttpResponse
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import BlogPost
+from .forms import BlogPostForm
 
 def post_list(request):
-    posts = BlogPost.objects.all()
-    output = "Blog Posts"
-    for post in posts:
-        output += f"{post.title}"
-    output += ""
-    return HttpResponse(output)
+    posts = BlogPost.objects.all().order_by('-creation_date')
+    return render(request, 'blog/post_list.html', {'posts': posts})
 
 def post_detail(request, post_id):
-    return HttpResponse(f"Post DetailYou are looking at post ID: {post_id}")
+    post = get_object_or_404(BlogPost, pk=post_id)
+    return render(request, 'blog/post_detail.html', {'post': post})
 
 def post_create(request):
-    return HttpResponse("Create a New PostSave (Dummy)")
+    if request.method == 'POST':
+        form = BlogPostForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('post_list')
+    else:
+        form = BlogPostForm()
+
+    return render(request, 'blog/post_create.html', {'form': form})

@@ -19,3 +19,11 @@ This web application is a shared blogging platform that allows users to read and
 ## System Architecture & Data Model
 
 ### Architecture Sketch
+
+## API Documentation
+
+| Path | View Function | Arguments | Description |
+|---|---|---|---|
+| `/blog/` | `post_list` | `request` | Displays a list of all blog posts |
+| `/blog//` | `post_detail` | `request`, `post_id` | Displays details of a specific blog post |
+| `/blog/new/` | `post_create` | `request` | Displays a dummy form to create a new post |

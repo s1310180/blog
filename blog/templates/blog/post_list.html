@@ -2,12 +2,17 @@
 
 {% block content %}
 <h2>Blog Posts</h2>
-{% for post in posts %}
-    <article class="post-card">
-        <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
-        <p class="post-date">Published on: {{ post.creation_date|date:"Y-m-d H:i" }}</p>
-    </article>
-{% empty %}
-    <p>No posts yet.</p>
-{% endfor %}
+
+<div style="margin-bottom: 2rem;">
+    <input type="text" 
+           name="q" 
+           placeholder="Search posts by title..." 
+           hx-get="{% url 'post_list' %}" 
+           hx-trigger="keyup changed delay:300ms" 
+           hx-target="#post-list" 
+           hx-swap="outerHTML">
+</div>
+
+{% include 'blog/_post_list.html' %}
+
 {% endblock %}

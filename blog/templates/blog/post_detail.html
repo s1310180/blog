@@ -1,0 +1,10 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p>Published on: {{ post.creation_date|date:"Y-m-d H:i" }}</p>
+<hr>
+<p>{{ post.content|linebreaks }}</p>
+<br>
+<a href="{% url 'post_list' %}">Back to List</a>
+{% endblock %}

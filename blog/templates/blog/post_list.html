@@ -2,14 +2,12 @@
 
 {% block content %}
 <h2>Blog Posts</h2>
-<ul>
-    {% for post in posts %}
-        <li>
-            <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
-            ({{ post.creation_date|date:"Y-m-d H:i" }})
-        </li>
-    {% empty %}
-        <li>No posts yet.</li>
-    {% endfor %}
-</ul>
+{% for post in posts %}
+    <article class="post-card">
+        <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
+        <p class="post-date">Published on: {{ post.creation_date|date:"Y-m-d H:i" }}</p>
+    </article>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
 {% endblock %}

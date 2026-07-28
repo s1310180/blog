@@ -27,3 +27,12 @@ This web application is a shared blogging platform that allows users to read and
 | `/blog/` | `post_list` | `request` | Displays a list of all blog posts |
 | `/blog//` | `post_detail` | `request`, `post_id` | Displays details of a specific blog post |
 | `/blog/new/` | `post_create` | `request` | Displays a dummy form to create a new post |
+
+## Deployment Instructions (Render)
+
+1. Connect your GitHub repository to [Render.com](https://render.com).
+2. Create a new **Web Service**.
+3. Render will automatically detect the `render.yaml` file and configure:
+   - Build Command: `./build.sh`
+   - Start Command: `gunicorn <project_name>.wsgi:application`
+4. Deploy the service and access the provided URL.

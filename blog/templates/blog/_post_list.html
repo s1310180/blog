@@ -2,7 +2,12 @@
     {% for post in posts %}
         <article class="post-card">
             <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
-            <p class="post-date">Published on: {{ post.creation_date|date:"Y-m-d H:i" }}</p>
+            <p class="post-date">
+                Published on: {{ post.creation_date|date:"Y-m-d H:i" }} 
+                {% if post.author %}
+                    by <strong><a href="{% url 'post_list' %}?author={{ post.author.id }}">{{ post.author.username }}</a></strong>
+                {% endif %}
+            </p>
         </article>
     {% empty %}
         <p>No posts found.</p>

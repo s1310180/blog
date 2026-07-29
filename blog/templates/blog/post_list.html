@@ -1,14 +1,35 @@
 {% extends 'blog/base.html' %}
 
 {% block content %}
+<div style="margin-bottom: 1rem; text-align: right;">
+    {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}!</span>
+        <form action="{% url 'logout' %}" method="post" style="display:inline; margin-left: 10px;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a> | <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</div>
+
 <h2>Blog Posts</h2>
 
-<div style="margin-bottom: 2rem;">
+<div style="margin-bottom: 2rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
     <input type="text" 
            name="q" 
-           placeholder="Search posts by title..." 
+           placeholder="Search by title..." 
            hx-get="{% url 'post_list' %}" 
            hx-trigger="keyup changed delay:300ms" 
+           hx-include="[name='date']"
+           hx-target="#post-list" 
+           hx-swap="outerHTML">
+
+    <input type="date" 
+           name="date" 
+           hx-get="{% url 'post_list' %}" 
+           hx-trigger="change" 
+           hx-include="[name='q']"
            hx-target="#post-list" 
            hx-swap="outerHTML">
 </div>

@@ -34,5 +34,5 @@ This web application is a shared blogging platform that allows users to read and
 2. Create a new **Web Service**.
 3. Render will automatically detect the `render.yaml` file and configure:
    - Build Command: `./build.sh`
-   - Start Command: `gunicorn <project_name>.wsgi:application`
+   - Start Command: `config.wsgi:application`
 4. Deploy the service and access the provided URL.
